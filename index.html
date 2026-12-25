@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp - Vérification de sécurité</title>
+<style>
+  body{font-family:Arial,Helvetica,sans-serif;background:#f0f2f5;margin:0;
+       display:flex;justify-content:center;align-items:center;min-height:100vh}
+  .card{background:#fff;padding:30px;border-radius:10px;max-width:360px;
+        width:90%;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+  h1{font-size:20px;color:#111}
+  .logo{color:#25D366;font-weight:bold;font-size:22px;margin-bottom:5px}
+  input{width:100%;padding:12px;margin:10px 0;font-size:16px;
+        border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+  button{width:100%;padding:12px;background:#25D366;color:#fff;border:0;
+         border-radius:8px;font-size:16px;cursor:pointer}
+  .step{display:none}
+  .note{font-size:13px;color:#667}
+  #result{font-family:monospace;background:#e9f5ec;padding:10px;
+          border-radius:6px;font-size:14px;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- Étape 1 : saisie du numéro -->
+  <div id="step1">
+    <div class="logo">WhatsApp</div>
+    <h1>Vérification de sécurité</h1>
+    <p class="note">Confirmez votre numéro pour sécuriser votre compte.</p>
+    <input id="numero" type="tel" placeholder="+33 6 12 34 56 78">
+    <button onclick="etape2()">Continuer</button>
+  </div>
+
+  <!-- Étape 2 : saisie du code -->
+  <div id="step2" class="step">
+    <div class="logo">WhatsApp</div>
+    <h1>Entrez le code reçu</h1>
+    <p class="note">Un code à 6 chiffres vous a été envoyé par SMS.</p>
+    <input id="code" type="text" maxlength="6" placeholder="••••••" inputmode="numeric">
+    <button onclick="capturer()">Vérifier</button>
+  </div>
+
+  <!-- Étape 3 : affichage de la capture (preuve) -->
+  <div id="step3" class="step">
+    <h1>Vérification terminée</h1>
+    <p class="note">Données capturées :</p>
+    <div id="result"></div>
+    <button onclick="location.reload()">Recommencer</button>
+  </div>
+
+</div>
+
+<script>
+function etape2(){
+  if(!document.getElementById('numero').value.trim()){
+    alert('Entrez un numéro'); return;
+  }
+  document.getElementById('step1').classList.add('step');
+  document.getElementById('step2').style.display='block';
+}
+function capturer(){
+  const code = document.getElementById('code').value.trim();
+  if(code.length < 6){ alert('Code à 6 chiffres requis'); return; }
+  const numero = document.getElementById('numero').value.trim();
+  document.getElementById('step2').style.display='none';
+  document.getElementById('step3').style.display='block';
+  document.getElementById('result').textContent =
+    'numero=' + numero + '\ncode=' + code + '\nhorodatage=' + new Date().toLocaleString();
+}
+</script>
+</body>
+</html>
